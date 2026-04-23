@@ -152,11 +152,11 @@ class ChessApp(App):
     def on_select_changed(self, event: Select.Changed) -> None:
         if event.select.id == "bot-select":
             bot_type = str(event.value) if event.value else "random"
-            
+
             # important to not trigger the event again
-            with event.select.prevent(Select.Changed):
-                event.select.value = Select.BLANK
-            
+            #with event.select.prevent(Select.Changed):
+            #    event.select.value = Select.BLANK
+
             self.query_one(MainPanel).toggle_bot_select()
             self.chessboard = ChessScreen(bot_type=bot_type)
             self.push_screen(self.chessboard)            
